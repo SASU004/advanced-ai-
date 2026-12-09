@@ -9,6 +9,11 @@ stdio = 3 pipes
  > stdout: JSON-RPC servers sens response in this format to the client 
 
 
- so print() in stdout will break it 
- 
+ so print() in stdout will break it
+ so instead use the standard logging module
+
+ mcp servers should be self contained:
+ > this means that the mcp code should not need to jump to anmy other folder to find a method 
+ > therefore we relocate the rag.py inside the knowledge_base_mcp folder itself
+
 

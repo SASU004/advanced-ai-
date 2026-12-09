@@ -37,7 +37,7 @@ def get_city_weather(city):
 #     return "\n\n".join(blocks) # python utility easy and cool join using 2 \n 
 
 def search_knowledge_base(query):
-    results = search(query, 3)
+    results = search(query, top_k=2)
 
     log(f" 📚 Knowledge Base search: {query}")
 
