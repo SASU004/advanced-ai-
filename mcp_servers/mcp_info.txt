@@ -1,0 +1,14 @@
+local mcp : is stdio i.e. agent + client text back and forth with the mcp server
+
+web based: http based over the internet connection 
+
+
+stdio = 3 pipes
+ > stdin : takes input ie the client req
+ > stderr: logs (safe) for logging the errors 
+ > stdout: JSON-RPC servers sens response in this format to the client 
+
+
+ so print() in stdout will break it 
+ 
+
