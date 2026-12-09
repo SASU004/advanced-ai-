@@ -1,13 +1,17 @@
 from datetime import datetime
 from fastmcp import FastMCP
+import requests 
 
-mcp=FastMCP("Utility Server")
+mcp=FastMCP("Weather Server")
 #name of the mcp server 
 
 @mcp.tool()
-def get_time():
-    """Return the current date and time as a formatted string """   #writing this is necessary cause the decorator needs this as mcp description
-    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+def get_city_weather(city):
+    """Returns the current weather for a given city"""
+    url = f"https://wttr.in/{city}?format=3"
+    response = requests.get(url,timeout=10)
+    response.raise_for_status() #this will raise HTTPError if somehting is wrong 
+    return response.text
 
 
 mcp.run(show_banner=False)
